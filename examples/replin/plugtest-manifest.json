@@ -1,0 +1,114 @@
+{
+  "name": "plugtest",
+  "version": "0.1.0",
+  "description": "Decipher any repo and calibrate it into an Android plugin (AAR + harness), on-device or via a remote bridge.",
+  "transport": "stdio",
+  "command": "plugtest",
+  "args": [
+    "mcp"
+  ],
+  "env": {},
+  "tools": [
+    {
+      "name": "analyze",
+      "description": "Decipher a repo (git URL or path) and score Android strategies. Returns the JSON report.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "markdown": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "target"
+        ]
+      }
+    },
+    {
+      "name": "build",
+      "description": "Generate an Android plugin project (AAR module + harness app) for a repo.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "out": {
+            "type": "string"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "jvm-library",
+              "python-chaquopy",
+              "js-quickjs",
+              "go-gomobile",
+              "native-ndk",
+              "webview",
+              "remote-bridge"
+            ]
+          },
+          "force": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "target",
+          "out"
+        ]
+      }
+    },
+    {
+      "name": "verify",
+      "description": "Static checks, optional Gradle assembleDebug and device smoke test for a generated project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "out": {
+            "type": "string"
+          },
+          "gradle": {
+            "type": "boolean",
+            "default": false
+          },
+          "device": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "out"
+        ]
+      }
+    },
+    {
+      "name": "doctor",
+      "description": "Report the local Android/JVM/Go/Rust/Node toolchain.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "strategies",
+      "description": "List the Android integration strategies Plugtest knows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ],
+  "permissions": [
+    "filesystem",
+    "network",
+    "process"
+  ],
+  "models": [],
+  "size_mb": 1
+}
